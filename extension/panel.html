@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Probador Virtual</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <nav>
+    <button type="button" data-view="fitting">Probador</button>
+    <button type="button" data-view="profile">Mis fotos</button>
+    <button type="button" data-view="settings">Ajustes</button>
+  </nav>
+
+  <main>
+    <section id="fitting" hidden>
+      <div id="empty">
+        <h1>Elegí algo para probarte</h1>
+        <p>Pasá el mouse sobre la foto de un producto y tocá <b>Probármelo</b>. También podés hacer clic derecho sobre la foto.</p>
+      </div>
+
+      <div id="current" hidden>
+        <div id="stage" aria-live="polite">
+          <a id="result-link" target="_blank" hidden><img id="result" alt="Preview con el producto puesto"></a>
+          <div id="loading" hidden><div class="tape"></div><p>Armando tu preview. Puede tardar hasta un minuto.</p></div>
+          <div id="problem" hidden><p></p><button type="button" class="secondary" hidden></button></div>
+        </div>
+        <div id="product">
+          <img alt="" hidden>
+          <a target="_blank" rel="noreferrer"></a>
+        </div>
+        <label for="note">Aclaración (opcional)</label>
+        <input id="note" maxlength="300" placeholder="Ej.: con la campera abierta">
+        <div class="row">
+          <button type="button" id="generate" class="primary">Generar</button>
+          <a id="download" class="secondary" download="preview.jpg" hidden>Descargar</a>
+        </div>
+        <p class="hint" id="cost"></p>
+      </div>
+
+      <div id="history-block" hidden>
+        <h2>Anteriores</h2>
+        <ul id="history"></ul>
+      </div>
+    </section>
+
+    <section id="profile" hidden>
+      <h1>Mis fotos</h1>
+      <p>Cargá de 1 a 4 fotos tuyas. La <b>principal</b> es la que se edita: conviene de cuerpo entero, de frente y con buena luz. Las demás ayudan a que la cara salga parecida.</p>
+      <ul id="photos"></ul>
+      <label class="primary file" id="add-photo">Agregar fotos
+        <input type="file" accept="image/*" multiple>
+      </label>
+      <p class="error" id="photo-error" role="alert" hidden></p>
+      <p class="hint">Subí solo fotos tuyas. Se guardan en este navegador y se envían a Google únicamente cuando generás una preview.</p>
+    </section>
+
+    <section id="settings" hidden>
+      <h1>Ajustes</h1>
+      <h2>API key de Gemini</h2>
+
+      <form id="unlock-form" hidden>
+        <p>Tu key está guardada y cifrada. Ingresá tu contraseña para usarla hasta que cierres Chrome.</p>
+        <label for="unlock-password">Contraseña</label>
+        <input id="unlock-password" type="password" autocomplete="off" required>
+        <button class="primary">Desbloquear</button>
+        <p class="hint">Si te la olvidaste no se puede recuperar: <button type="button" class="link" id="reset-key">borrá la key guardada</button> y cargala de nuevo.</p>
+      </form>
+
+      <div id="key-ready" hidden>
+        <p id="key-summary"></p>
+        <div class="row">
+          <button type="button" id="lock" class="secondary">Bloquear</button>
+          <button type="button" id="change-key" class="secondary">Cambiar key o contraseña</button>
+        </div>
+      </div>
+
+      <form id="key-form" hidden>
+        <label for="key">API key</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+        <p class="hint">Creala en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>, solo para esta extensión. Necesita facturación activa: poné también un tope de gasto.</p>
+        <label for="password">Contraseña para cifrarla (opcional)</label>
+        <input id="password" type="password" autocomplete="new-password">
+        <p class="hint">Con contraseña, la key queda cifrada y te la pido una vez por sesión de Chrome. Si la dejás vacía, la key no se guarda y la cargás de nuevo cuando reabras Chrome.</p>
+        <button class="primary">Guardar y probar key</button>
+      </form>
+      <p id="settings-status" role="status" hidden></p>
+
+      <h2>Imagen</h2>
+      <label for="model">Modelo</label>
+      <select id="model"></select>
+      <label for="size">Resolución</label>
+      <select id="size"></select>
+      <label class="check"><input type="checkbox" id="show-button"> Mostrar el botón sobre las imágenes</label>
+      <p class="hint">Si lo apagás, seguís teniendo la opción en el clic derecho.</p>
+      <h2>Mis datos</h2>
+      <button type="button" id="wipe" class="secondary">Borrar fotos, previews y API key</button>
+    </section>
+  </main>
+</body>
+</html>
